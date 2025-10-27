@@ -5,7 +5,7 @@ from py_sc_fermi.inputs import InputSet
 import numpy as np
 
 
-class DefectSystem(object):
+class DefectSystem():
     """This class is used to calculate the self consistent Fermi energy for
     a defective material, observing the condition of charge neutrality and
     therefore, point defect and carrier concentrations under equilibrium
