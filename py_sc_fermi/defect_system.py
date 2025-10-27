@@ -85,7 +85,8 @@ class DefectSystem(object):
         )
 
     @classmethod
-    def from_yaml(cls, filename: str, structure_file="", dos_file="") -> "DefectSystem":
+    def from_yaml(cls, filename: str, structure_file='', dos_file=''
+        ) ->'DefectSystem':
         """generate ``DefectSystem`` via a yaml file.
 
         Args:
@@ -99,16 +100,8 @@ class DefectSystem(object):
         Returns:
             DefectSystem: ``DefectSystem`` corresponding to provided yaml file
         """
-
         input_set = InputSet.from_yaml(filename, structure_file, dos_file)
-        return cls(
-            defect_species=input_set.defect_species,
-            dos=input_set.dos,
-            volume=input_set.volume,
-            temperature=input_set.temperature,
-            convergence_tolerance=input_set.convergence_tolerance,
-            n_trial_steps=input_set.n_trial_steps,
-        )
+        return cls.from_input_set(input_set)
 
     def defect_species_by_name(self, name: str) -> DefectSpecies:
         """return a ``DefectSpecies`` contained within the ``DefectSystem``
