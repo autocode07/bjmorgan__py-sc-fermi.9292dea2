@@ -118,23 +118,17 @@ class DefectSpecies(object):
         name = list(defect_species_dict.keys())[0]
         for n, c in defect_species_dict[name]["charge_states"].items():
             if "fixed_concentration" not in list(c.keys()):
-                fixed_concentration = None
+                pass
             elif volume is not None:
                 fixed_concentration = float(c["fixed_concentration"]) / 1e24 * volume
             if "formation_energy" not in list(c.keys()):
-                formation_energy = None
+                pass
             else:
                 formation_energy = float(c["formation_energy"])
             if formation_energy == None and fixed_concentration == None:
                 raise ValueError(
                     f"{name, n} must have one or both fixed concentration or formation energy"
                 )
-            charge_state = DefectChargeState(
-                charge=n,
-                energy=formation_energy,
-                degeneracy=c["degeneracy"],
-                fixed_concentration=fixed_concentration,
-            )
             charge_states.append(charge_state)
 
         if (
