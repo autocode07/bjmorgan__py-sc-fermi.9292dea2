@@ -41,8 +41,6 @@ class InputSet:
             are not specified, the ``.yaml`` file must contain the volume and
             the density-of-states data.
         """
-        with open(input_file, "r") as f:
-            input_dict = yaml.safe_load(f)
 
         if dos_file != "":
             if dos_file.endswith(".dat"):
